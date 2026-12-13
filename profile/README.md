@@ -51,10 +51,10 @@ This is where experiments become repeatable systems: infrastructure as code, sel
 Hummingbird Labs is organized as a layered platform. Each repository has a clear ownership boundary, while [`architecture`](https://github.com/hummingbird-labs-dev/architecture) documents how the complete system fits together.
 
 ```text
-hummingbirdctl -> platform-api -> GitHub Actions -> GitOps -> Kubernetes
-                                                       |
-                                                       v
-                                            Prometheus + Grafana
+GitHub Actions -> GitOps -> Kubernetes
+                                  |
+                                  v
+                       Prometheus + Grafana
 ```
 
 The future control plane will manage **version-controlled desired state**, rather than directly mutating infrastructure. This makes every change reviewable, traceable, and reversible.
@@ -69,12 +69,26 @@ The future control plane will manage **version-controlled desired state**, rathe
 | [`platform`](https://github.com/hummingbird-labs-dev/platform)             | Defines the Kubernetes platform, GitOps desired state, shared services, and workload delivery.                                           | Kubernetes · Helm · GitOps |
 | [`edge`](https://github.com/hummingbird-labs-dev/edge)                     | Operates the internet-facing edge: Caddy configuration, TLS, DNS integration, and reverse-proxy routing to internal services.           | Caddy · TLS · DNS          |
 | [`observability`](https://github.com/hummingbird-labs-dev/observability)   | Operates the telemetry stack with dashboards, alerts, recording rules, and runbooks.                                                     | Prometheus · Grafana       |
-| [`platform-api`](https://github.com/hummingbird-labs-dev/platform-api)     | Provides the versioned control-plane API for lab inventory, health, and approved platform changes.                                       | OpenAPI · API service      |
 | [`hummingbirdctl`](https://github.com/hummingbird-labs-dev/hummingbirdctl) | Provides a focused command-line interface for interacting with the platform API.                                                         | CLI                        |
 | [`website`](https://github.com/hummingbird-labs-dev/website)               | Publishes the public Hummingbird Labs site and platform portfolio.                                                                       | Static site                |
 | [`.github`](https://github.com/hummingbird-labs-dev/.github)               | Defines the organization profile, contribution experience, and shared GitHub configuration.                                              | GitHub                     |
 
 Implementation repositories link to the relevant pages in `architecture` rather than duplicating system design. Local READMEs explain how to use and contribute to a repository; `architecture` remains the single source of truth for the platform as a whole.
+
+### Repository naming convention
+
+New **application** repositories use a type prefix so the repository list stays self-describing and sorts by kind:
+
+| Prefix   | Used for                                        | Example         |
+| -------- | ----------------------------------------------- | --------------- |
+| `api-`   | HTTP/gRPC services exposing an API              | `api-inventory` |
+| `cli-`   | Command-line tools                              | `cli-platform`  |
+| `ui-`    | Web or desktop user interfaces                  | `ui-dashboard`  |
+| `etl-`   | Data extraction, transformation, and load jobs  | `etl-metrics`   |
+
+Names are lowercase kebab-case, and the portion after the prefix describes the domain the application serves, not the technology it is built with.
+
+Platform layer repositories (`infrastructure`, `configuration`, `platform`, `edge`, `observability`, `architecture`, `website`) are not applications and keep their descriptive names. `hummingbirdctl` predates this convention and is retained as-is.
 
 ## Currently exploring
 

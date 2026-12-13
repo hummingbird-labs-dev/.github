@@ -69,7 +69,6 @@ The future control plane will manage **version-controlled desired state**, rathe
 | [`platform`](https://github.com/hummingbird-labs-dev/platform)             | Defines the Kubernetes platform, GitOps desired state, shared services, and workload delivery.                                           | Kubernetes · Helm · GitOps |
 | [`edge`](https://github.com/hummingbird-labs-dev/edge)                     | Operates the internet-facing edge: Caddy configuration, TLS, DNS integration, and reverse-proxy routing to internal services.           | Caddy · TLS · DNS          |
 | [`observability`](https://github.com/hummingbird-labs-dev/observability)   | Operates the telemetry stack with dashboards, alerts, recording rules, and runbooks.                                                     | Prometheus · Grafana       |
-| [`hummingbirdctl`](https://github.com/hummingbird-labs-dev/hummingbirdctl) | Provides a focused command-line interface for interacting with the platform API.                                                         | CLI                        |
 | [`website`](https://github.com/hummingbird-labs-dev/website)               | Publishes the public Hummingbird Labs site and platform portfolio.                                                                       | Static site                |
 | [`.github`](https://github.com/hummingbird-labs-dev/.github)               | Defines the organization profile, contribution experience, and shared GitHub configuration.                                              | GitHub                     |
 
@@ -88,14 +87,13 @@ New **application** repositories use a type prefix so the repository list stays 
 
 Names are lowercase kebab-case, and the portion after the prefix describes the domain the application serves, not the technology it is built with.
 
-Platform layer repositories (`infrastructure`, `configuration`, `platform`, `edge`, `observability`, `architecture`, `website`) are not applications and keep their descriptive names. `hummingbirdctl` predates this convention and is retained as-is.
+Platform layer repositories (`infrastructure`, `configuration`, `platform`, `edge`, `observability`, `architecture`, `website`) are not applications and keep their descriptive names.
 
 ## Currently exploring
 
 - Declarative infrastructure and GitOps workflows
 - Kubernetes operations and application delivery
 - Observability-first system design
-- Building a versioned platform API and `hummingbirdctl` CLI
 - Secure remote access and identity-aware networking
 - Backup, restore, and disaster-recovery practices
 - Building better developer experiences for small teams

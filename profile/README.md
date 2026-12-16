@@ -57,6 +57,8 @@ GitHub Actions -> GitOps -> Kubernetes
                        Prometheus + Grafana
 ```
 
+**Delivery model:** all **applications** are deployed by **push** (GitHub Actions on the ARC runner installing versioned registry Helm charts); only **cluster and platform-level systems** (ingress, secrets operator, shared services, monitoring) are delivered by **CD with Flux** from the `platform` repo. No application is declared in `platform`.
+
 An interactive [homelab architecture diagram](https://github.com/hummingbird-labs-dev/.github/blob/main/docs/homelab-architecture.html) is available in the org `.github` repository (download and open locally in a browser).
 
 The future control plane will manage **version-controlled desired state**, rather than directly mutating infrastructure. This makes every change reviewable, traceable, and reversible.
